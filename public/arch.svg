@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" font-family="Inter,Arial,sans-serif" font-size="14">
+<rect width="1100" height="560" fill="#f7f3ee"/>
+<text x="550" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#16110e">Steelman architecture</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6f625a"/></marker></defs>
+<g fill="#fff" stroke="#16110e" stroke-width="1.5">
+<rect x="30" y="80" width="230" height="420" rx="6"/>
+<rect x="330" y="80" width="420" height="420" rx="6"/>
+<rect x="820" y="80" width="250" height="190" rx="6"/>
+<rect x="820" y="300" width="250" height="200" rx="6"/>
+</g>
+<text x="145" y="108" text-anchor="middle" font-weight="600">Founder (browser, React)</text>
+<g font-size="13" fill="#16110e">
+<rect x="50" y="125" width="190" height="44" fill="#fbe9ea" stroke="#c4253a"/><text x="145" y="152" text-anchor="middle">0 · Self-guess readiness</text>
+<rect x="50" y="185" width="190" height="44" fill="#fbe9ea" stroke="#c4253a"/><text x="145" y="205" text-anchor="middle">2 · Review every claim</text><text x="145" y="221" text-anchor="middle" font-size="11">confirm/correct/assume/overrule</text>
+<rect x="50" y="245" width="190" height="44" fill="#fbe9ea" stroke="#c4253a"/><text x="145" y="265" text-anchor="middle">4 · Answer in own words</text><text x="145" y="281" text-anchor="middle" font-size="11">hints locked until 20 words</text>
+<rect x="50" y="305" width="190" height="44" fill="#fbe9ea" stroke="#c4253a"/><text x="145" y="325" text-anchor="middle">5b · Follow-ups / disagree</text><text x="145" y="341" text-anchor="middle" font-size="11">rebuttals logged</text>
+<rect x="50" y="365" width="190" height="44" fill="#fbe9ea" stroke="#c4253a"/><text x="145" y="392" text-anchor="middle">6 · Sign off brief</text>
+<text x="145" y="440" text-anchor="middle" font-size="12" fill="#6f625a">Active-time meter, decision log,</text><text x="145" y="458" text-anchor="middle" font-size="12" fill="#6f625a">agent trace, Markdown/PDF export</text>
+</g>
+<text x="540" y="108" text-anchor="middle" font-weight="600">Vercel serverless API (TypeScript)</text>
+<g font-size="13" fill="#16110e">
+<rect x="350" y="125" width="180" height="70" fill="#f8eedc" stroke="#b48a4a"/><text x="440" y="150" text-anchor="middle">1 · Extract claims</text><text x="440" y="168" text-anchor="middle" font-size="11">1 model call (+1 retry)</text><text x="440" y="184" text-anchor="middle" font-size="11">quotes verified verbatim</text>
+<rect x="350" y="215" width="180" height="70" fill="#f8eedc" stroke="#b48a4a"/><text x="440" y="240" text-anchor="middle">3 · Partner questions</text><text x="440" y="258" text-anchor="middle" font-size="11">uses founder decisions</text><text x="440" y="274" text-anchor="middle" font-size="11">gap-filled by rules</text>
+<rect x="350" y="305" width="180" height="70" fill="#f8eedc" stroke="#b48a4a"/><text x="440" y="330" text-anchor="middle">5 · Push back</text><text x="440" y="348" text-anchor="middle" font-size="11">batched: 1 call for all</text><text x="440" y="364" text-anchor="middle" font-size="11">answers, never rewrites</text>
+<rect x="550" y="125" width="180" height="250" fill="#eef3fa" stroke="#3a6ea5"/><text x="640" y="150" text-anchor="middle" font-weight="600">Rules engine</text>
+<text x="640" y="178" text-anchor="middle" font-size="12">Verbatim quote check</text><text x="640" y="200" text-anchor="middle" font-size="12">6 red-flag heuristics</text><text x="640" y="222" text-anchor="middle" font-size="12">Sequoia outline coverage</text><text x="640" y="244" text-anchor="middle" font-size="12">Answer cross-check</text><text x="640" y="266" text-anchor="middle" font-size="12">Readiness formula</text><text x="640" y="288" text-anchor="middle" font-size="12">JSON schema validation</text><text x="640" y="310" text-anchor="middle" font-size="12">Full fallback flow</text><text x="640" y="350" text-anchor="middle" font-size="11" fill="#6f625a">deterministic, same every run</text>
+<rect x="350" y="400" width="380" height="80" fill="#fff" stroke="#6f625a" stroke-dasharray="4 3"/><text x="540" y="425" text-anchor="middle">Model router: validate → retry with error → next provider</text><text x="540" y="447" text-anchor="middle" font-size="12">→ rules engine. Prompt-injection guard: pitch = untrusted data.</text><text x="540" y="467" text-anchor="middle" font-size="12">Per-IP rate limit · no keys stored server-side</text>
+</g>
+<text x="945" y="108" text-anchor="middle" font-weight="600">Free models only</text>
+<g font-size="12" fill="#16110e"><text x="840" y="140">① Founder's own free Groq key</text><text x="855" y="158">Llama 3.3 70B (optional)</text><text x="840" y="190">② Pollinations anonymous tier</text><text x="855" y="208">GPT-OSS 20B, open-weight, no key</text><text x="840" y="240">③ Rules engine (no model)</text></g>
+<text x="945" y="328" text-anchor="middle" font-weight="600">Neon Postgres (Drizzle)</text>
+<g font-size="12" fill="#16110e"><text x="840" y="360">sessions: state JSON, edit token,</text><text x="840" y="378">view token, active ms, tokens,</text><text x="840" y="396">model calls, readiness</text><text x="840" y="430">/api/stats → median measured</text><text x="840" y="448">minutes across finished runs</text></g>
+<g stroke="#6f625a" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M260 207 H345"/><path d="M260 267 H345"/><path d="M530 340 H545"/><path d="M750 175 H815"/><path d="M750 400 H815"/></g>
+<text x="550" y="535" text-anchor="middle" font-size="12" fill="#6f625a">Red = human checkpoints · Gold = agent steps · Blue = deterministic checks</text>
+</svg>

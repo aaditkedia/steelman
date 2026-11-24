@@ -1,0 +1,25 @@
+// End-to-end API run against a base URL: extract -> review -> questions -> grade -> save session.
+const base = process.env.BASE || 'http://localhost:4173';
+const { SAMPLES } = await import('../src/shared/samples.ts');
+const post = async (p, b, m = 'POST') => { const r = await fetch(base + p, { method: m, headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }); const j = await r.json(); if (!r.ok) throw new Error(p + ' ' + r.status + ' ' + JSON.stringify(j)); return j; };
+const s0 = SAMPLES[Number(process.env.SAMPLE || 0)];
+let t = Date.now();
+const ex = await post('/api/agent', { step: 'extract', pitch: s0.pitch, stage: s0.stage, sector: s0.sector });
+console.log('EXTRACT', ((Date.now() - t) / 1000).toFixed(1) + 's', ex.trace.engine, ex.trace.model, 'claims', ex.claims.length, 'flags', ex.flags.map(f => f.id).join(','), ex.trace.notes);
+ex.claims.slice(0, 4).forEach(c => console.log('  ', c.id, c.section, c.evidence, c.risk, '|', c.quote.slice(0, 80)));
+const claims = ex.claims.map((c, i) => ({ ...c, decision: i === 1 ? 'assumption' : 'confirmed' }));
+t = Date.now();
+const qs = await post('/api/agent', { step: 'questions', claims, stage: s0.stage, sector: s0.sector });
+console.log('QUESTIONS', ((Date.now() - t) / 1000).toFixed(1) + 's', qs.trace.engine, qs.questions.length, qs.trace.notes);
+qs.questions.forEach(q => console.log('  ', q.id, q.severity, q.lens, q.claimIds.join(','), '|', q.question.slice(0, 110)));
+const items = qs.questions.slice(0, 3).map((q, i) => ({ id: q.id, question: q.question, strongAnswer: q.strongAnswer, answer: i === 0 ? 'I think the market is huge and a lot of clinics want it.' : 'We have 11 paying clinics at $199 per month, which is $2,189 MRR. 9 of the 11 used Fernwork every week in October, and none churned yet because it replaced about 6 hours of front-desk work per week based on their logs.' }));
+t = Date.now();
+const gr = await post('/api/agent', { step: 'grade', items });
+console.log('GRADE', ((Date.now() - t) / 1000).toFixed(1) + 's', gr.trace.engine, gr.trace.notes);
+Object.entries(gr.grades).forEach(([id, g]) => console.log('  ', id, g.grade.verdict, '(rules:', g.check.verdict + ')', '|', g.grade.followUp.slice(0, 100)));
+const ses = await post('/api/session', { state: { title: s0.title, stage: s0.stage, sector: s0.sector, pitch: s0.pitch, selfScore: 70, step: 5, claims, flags: ex.flags, questions: qs.questions, traces: [ex.trace, qs.trace, gr.trace], log: [], startedAt: new Date().toISOString(), activeMs: 1000 } });
+const back = await (await fetch(`${base}/api/session?id=${ses.id}&k=${ses.viewToken}`)).json();
+console.log('SESSION', ses.id, 'viewer role:', back.role, 'claims:', back.state.claims.length);
+const bad = await fetch(`${base}/api/session?id=${ses.id}&k=wrong`); console.log('wrong key ->', bad.status);
+const put = await fetch(base + '/api/session', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: ses.id, k: ses.viewToken, state: back.state }) }); console.log('viewer PUT ->', put.status);
+await post('/api/session', { id: ses.id, k: ses.editToken }, 'DELETE'); console.log('deleted test session');
