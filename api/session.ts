@@ -12,7 +12,7 @@ function cleanState(s: any): SessionState {
   const json = JSON.stringify(s); if (json.length > 400_000) fail(413, 'Session too large');
   return { ...s, title: clip(s.title, 120) || 'Untitled pitch', pitch: String(s.pitch || '').slice(0, 12000) } as SessionState;
 }
-const meta = (s: SessionState) => ({ title: s.title, step: Number(s.step) || 0, activeMs: Math.max(0, Math.min(Number(s.activeMs) || 0, 2 ** 31 - 1)),
+const meta = (s: SessionState) => ({ title: s.title, step: Math.floor(Number(s.step) || 0), activeMs: Math.max(0, Math.min(Number(s.activeMs) || 0, 2 ** 31 - 1)),
   tokens: (s.traces || []).reduce((a, t) => a + (Number(t.tokens) || 0), 0), modelCalls: (s.traces || []).reduce((a, t) => a + (Number(t.attempts) || 0), 0),
   readiness: s.step >= 5 ? readiness(s).score : null, finishedAt: s.finishedAt ? new Date(s.finishedAt) : null, updatedAt: new Date() });
 
