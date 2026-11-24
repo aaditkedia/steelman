@@ -19,7 +19,7 @@
 
 - [x] English project page draft → `docs/DEVPOST.md`
 - [x] Demo video ≤ 3 min showing a complete run incl. human checkpoints → `/workspace/deploy/submissions/steelman/demo.mp4` (upload to YouTube/Vimeo after approval)
-- [ ] Free test access: deployed link (blocked on Vercel auth, see report) — local run instructions in README work
+- [x] Free test access: deployed link → https://steelman-agent-opal.vercel.app (Vercel production, Neon Postgres)
 - [ ] Public repo (currently private; make public only after Aadit says yes)
 - [x] Architecture diagram → `docs/architecture.svg` (also on /method)
 - [x] AI Disclosure Statement, Time-Saved Report, Human Judgment section, Responsible AI section → `docs/DEVPOST.md` + /method

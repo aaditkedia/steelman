@@ -2,7 +2,7 @@
 
 **Name:** Steelman
 **Tagline:** The skeptical VC partner you rehearse with before the real one. It asks the hard questions. You decide.
-**Links:** Live app: _[add after deploy]_ · Repo: https://github.com/aaditkedia/steelman · Video: _[YouTube link after approval]_
+**Links:** Live app: https://steelman-agent-opal.vercel.app · Repo: https://github.com/aaditkedia/steelman · Video: _[YouTube link after approval]_
 
 ## Inspiration
 I'm a Purdue AI student who wants to work in venture, and I run Offsite, a platform for finding founders. I keep seeing the same pattern: first-time founders find the holes in their pitch in the meeting itself, when a partner asks "how did you size that market?" and there is no good answer. Prep takes hours, and most student founders have nobody to play the skeptic. The AI tools that exist score your deck and then rewrite it. That makes it worse, because you walk in with words that are not yours. We wanted an agent that does the tedious checking and keeps the thinking with the founder.

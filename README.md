@@ -2,6 +2,8 @@
 
 **The skeptical VC partner you rehearse with before the real one. It asks the hard questions. You decide.**
 
+**Live:** https://steelman-agent-opal.vercel.app (free, no account)
+
 Built for the [AI Agents for Founders Challenge, HETIC 2026](https://ai-agents-founders-hetic-26.devpost.com/).
 
 Steelman automates one founder task: **getting a pitch ready for a first investor meeting**. Paste your deck text or one-pager. The agent extracts every investor-relevant claim (each quote verified word for word against your text), runs fixed red-flag checks, asks the 6–8 hardest partner questions, and pushes back on your answers. You review every claim, write every answer, and sign off the final brief. The agent never writes your answers and takes no external action.
